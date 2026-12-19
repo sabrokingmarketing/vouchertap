@@ -16,6 +16,7 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as InstallRouteImport } from './routes/install'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as OnboardingRouteImport } from './routes/onboarding'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminBreakfastRouteImport } from './routes/admin.breakfast'
@@ -25,6 +26,7 @@ import { Route as AdminMembersRouteImport } from './routes/admin.members'
 import { Route as AdminRedemptionsRouteImport } from './routes/admin.redemptions'
 import { Route as AdminShopRouteImport } from './routes/admin.shop'
 import { Route as AdminVouchersRouteImport } from './routes/admin.vouchers'
+import { Route as ApiKeepaliveRouteImport } from './routes/api.keepalive'
 import { Route as AppBreakfastRouteImport } from './routes/app.breakfast'
 import { Route as AppEventsRouteImport } from './routes/app.events'
 import { Route as AppMyVouchersRouteImport } from './routes/app.my-vouchers'
@@ -66,6 +68,11 @@ const LoginRoute = LoginRouteImport.update({
 const OnboardingRoute = OnboardingRouteImport.update({
   id: '/onboarding',
   path: '/onboarding',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignupRoute = SignupRouteImport.update({
@@ -113,6 +120,11 @@ const AdminVouchersRoute = AdminVouchersRouteImport.update({
   path: '/vouchers',
   getParentRoute: () => AdminRoute,
 } as any)
+const ApiKeepaliveRoute = ApiKeepaliveRouteImport.update({
+  id: '/api/keepalive',
+  path: '/api/keepalive',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppBreakfastRoute = AppBreakfastRouteImport.update({
   id: '/breakfast',
   path: '/breakfast',
@@ -157,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/install': typeof InstallRoute
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/admin/breakfast': typeof AdminBreakfastRoute
   '/admin/contact': typeof AdminContactRoute
@@ -165,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/admin/redemptions': typeof AdminRedemptionsRoute
   '/admin/shop': typeof AdminShopRoute
   '/admin/vouchers': typeof AdminVouchersRoute
+  '/api/keepalive': typeof ApiKeepaliveRoute
   '/app/breakfast': typeof AppBreakfastRoute
   '/app/events': typeof AppEventsRoute
   '/app/my-vouchers': typeof AppMyVouchersRoute
@@ -181,6 +195,7 @@ export interface FileRoutesByTo {
   '/install': typeof InstallRoute
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/admin/breakfast': typeof AdminBreakfastRoute
   '/admin/contact': typeof AdminContactRoute
@@ -189,6 +204,7 @@ export interface FileRoutesByTo {
   '/admin/redemptions': typeof AdminRedemptionsRoute
   '/admin/shop': typeof AdminShopRoute
   '/admin/vouchers': typeof AdminVouchersRoute
+  '/api/keepalive': typeof ApiKeepaliveRoute
   '/app/breakfast': typeof AppBreakfastRoute
   '/app/events': typeof AppEventsRoute
   '/app/my-vouchers': typeof AppMyVouchersRoute
@@ -207,6 +223,7 @@ export interface FileRoutesById {
   '/install': typeof InstallRoute
   '/login': typeof LoginRoute
   '/onboarding': typeof OnboardingRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signup': typeof SignupRoute
   '/admin/breakfast': typeof AdminBreakfastRoute
   '/admin/contact': typeof AdminContactRoute
@@ -215,6 +232,7 @@ export interface FileRoutesById {
   '/admin/redemptions': typeof AdminRedemptionsRoute
   '/admin/shop': typeof AdminShopRoute
   '/admin/vouchers': typeof AdminVouchersRoute
+  '/api/keepalive': typeof ApiKeepaliveRoute
   '/app/breakfast': typeof AppBreakfastRoute
   '/app/events': typeof AppEventsRoute
   '/app/my-vouchers': typeof AppMyVouchersRoute
@@ -234,6 +252,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/login'
     | '/onboarding'
+    | '/reset-password'
     | '/signup'
     | '/admin/breakfast'
     | '/admin/contact'
@@ -242,6 +261,7 @@ export interface FileRouteTypes {
     | '/admin/redemptions'
     | '/admin/shop'
     | '/admin/vouchers'
+    | '/api/keepalive'
     | '/app/breakfast'
     | '/app/events'
     | '/app/my-vouchers'
@@ -258,6 +278,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/login'
     | '/onboarding'
+    | '/reset-password'
     | '/signup'
     | '/admin/breakfast'
     | '/admin/contact'
@@ -266,6 +287,7 @@ export interface FileRouteTypes {
     | '/admin/redemptions'
     | '/admin/shop'
     | '/admin/vouchers'
+    | '/api/keepalive'
     | '/app/breakfast'
     | '/app/events'
     | '/app/my-vouchers'
@@ -283,6 +305,7 @@ export interface FileRouteTypes {
     | '/install'
     | '/login'
     | '/onboarding'
+    | '/reset-password'
     | '/signup'
     | '/admin/breakfast'
     | '/admin/contact'
@@ -291,6 +314,7 @@ export interface FileRouteTypes {
     | '/admin/redemptions'
     | '/admin/shop'
     | '/admin/vouchers'
+    | '/api/keepalive'
     | '/app/breakfast'
     | '/app/events'
     | '/app/my-vouchers'
@@ -309,7 +333,9 @@ export interface RootRouteChildren {
   InstallRoute: typeof InstallRoute
   LoginRoute: typeof LoginRoute
   OnboardingRoute: typeof OnboardingRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SignupRoute: typeof SignupRoute
+  ApiKeepaliveRoute: typeof ApiKeepaliveRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -361,6 +387,13 @@ declare module '@tanstack/react-router' {
       path: '/onboarding'
       fullPath: '/onboarding'
       preLoaderRoute: typeof OnboardingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signup': {
@@ -425,6 +458,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/admin/vouchers'
       preLoaderRoute: typeof AdminVouchersRouteImport
       parentRoute: typeof AdminRoute
+    }
+    '/api/keepalive': {
+      id: '/api/keepalive'
+      path: '/api/keepalive'
+      fullPath: '/api/keepalive'
+      preLoaderRoute: typeof ApiKeepaliveRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/app/breakfast': {
       id: '/app/breakfast'
@@ -532,7 +572,9 @@ const rootRouteChildren: RootRouteChildren = {
   InstallRoute: InstallRoute,
   LoginRoute: LoginRoute,
   OnboardingRoute: OnboardingRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SignupRoute: SignupRoute,
+  ApiKeepaliveRoute: ApiKeepaliveRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
